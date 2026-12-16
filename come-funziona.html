@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- TNAA Transit · © 2026 Alessandro Roat. Tutti i diritti riservati. Vietati copia, modifica, ridistribuzione e reverse engineering senza permesso scritto dell'autore. Condizioni: https://alexroat.github.io/tnaa-transit/LICENSE.txt -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Come funziona · TNAA Transit</title>
+<meta name="theme-color" content="#1f5f3f">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+<div lang="it">
+<a href="./">← Torna alla mappa</a>
+<h1>Come funziona</h1>
+<p class="lead"><strong>In Trentino i mezzi sulla mappa sono una stima, non una posizione GPS.</strong> Mostrano dove dovrebbe trovarsi un bus o un treno in base all'orario e all'ultimo ritardo noto.</p>
+<p>Trentino Trasporti e Trenitalia non pubblicano le coordinate dei mezzi, quindi l'app non può sapere dove sia davvero un veicolo. Può però calcolarlo con buona approssimazione.</p>
+<p>In Alto Adige, invece, molti mezzi trasmettono la propria posizione, pubblicata come dato aperto. Quando c'è ed è di meno di 3 minuti prima, l'app la usa così com'è e nella scheda della corsa scrive "Posizione trasmessa dal mezzo". Altrimenti anche lì la posizione è stimata.</p>
+<h2>Come viene calcolata la posizione</h2>
+<p>L'app combina tre dati: l'orario della corsa, il percorso sulla mappa e il ritardo attuale.</p>
+<p class="note">Un bus parte da A alle 8:10, arriva a B alle 8:20 e ha 4 minuti di ritardo. Alle 8:19 si comporta come un bus in orario alle 8:15, quindi viene disegnato a metà strada fra A e B.</p>
+<p>La posizione si ricalcola ogni secondo e i ritardi vengono aggiornati ogni 5 minuti in Trentino e ogni minuto in Alto Adige, oppure quando premi Aggiorna. Un ritardo più vecchio di 15 minuti non viene più usato e il mezzo torna a "solo orario".</p>
+<h2>Senza rete</h2>
+<p>Orari, ricerca e pianificatore funzionano anche senza campo, con gli orari salvati sul dispositivo. Il pianificatore usa sempre gli orari programmati. L'app avvisa quando gli orari disponibili stanno per finire.</p>
+<h2>Quanto ci si può fidare</h2>
+<table>
+<tr><th></th><th>Treni Trenitalia</th><th>Bus e Trento-Malé</th><th>Alto Adige</th></tr>
+<tr><td>Ritardo</td><td>Comunicato da Trenitalia</td><td>Calcolato dai passaggi rilevati; per le fermate successive è una previsione</td><td>Dai dati in tempo reale di altoadigemobilità, quando ci sono</td></tr>
+<tr><td>Posizione</td><td>Stimata</td><td>Stimata</td><td>Trasmessa dal mezzo, se recente; altrimenti stimata</td></tr>
+</table>
+<p>La stima può sbagliare soprattutto:</p>
+<ul>
+<li><strong>fra due fermate lontane</strong>, perché l'app ipotizza una velocità costante e non vede code, semafori o soste impreviste;</li>
+<li><strong>sulle previsioni dei bus</strong>, per cui la fonte stessa dichiara un'incertezza di 10 minuti;</li>
+<li><strong>sui mezzi "solo orario"</strong>, per cui non arrivano dati: vengono mostrati dove dovrebbero essere e potrebbero trovarsi altrove.</li>
+</ul>
+<p>Per non perdere una corsa, arriva in fermata con qualche minuto di anticipo.</p>
+<h2>Cosa significano i colori del ritardo</h2>
+<table>
+<tr><td><span class="dot" style="background:var(--ok)"></span>Verde</td><td>In orario, meno di 2 minuti di ritardo</td></tr>
+<tr><td><span class="dot" style="background:var(--warn)"></span>Giallo</td><td>Da 2 a 5 minuti di ritardo</td></tr>
+<tr><td><span class="dot" style="background:var(--late)"></span>Rosso</td><td>Oltre 5 minuti di ritardo</td></tr>
+<tr><td><span class="dot" style="background:var(--early)"></span>Blu</td><td>In anticipo di oltre 1 minuto</td></tr>
+<tr><td><span class="dot" style="background:#fff;border:2px solid var(--none)"></span>Vuoto</td><td>Solo orario: nessun dato in tempo reale per questa corsa</td></tr>
+</table>
+<h2>Che mezzo è</h2>
+<p>Ogni tipo di mezzo ha una sagoma e un colore propri: li trovi sul bordo del cerchio sulla mappa e nei bollini di linea. Toccando un mezzo, la scheda indica il tipo, la linea o il numero del treno e il gestore del servizio.</p>
+<table>
+<tr><td><span class="dot" style="background:#1e8449"></span>Verde</td><td>Bus urbano (Trento, Rovereto, Alto Garda, Pergine, Bolzano, Merano, Bressanone, Brunico)</td></tr>
+<tr><td><span class="dot" style="background:#1a5fb4"></span>Blu</td><td>Bus extraurbano</td></tr>
+<tr><td><span class="dot" style="background:#5e6a64"></span>Grigio</td><td>Bus sostitutivo dei treni</td></tr>
+<tr><td><span class="dot" style="background:#d9620b"></span>Arancio</td><td>Treno locale: Trento-Malé-Mezzana, Valsugana e Ferrovia del Renon</td></tr>
+<tr><td><span class="dot" style="background:#b3261e"></span>Rosso</td><td>Treno regionale e Regionale Veloce</td></tr>
+<tr><td><span class="dot" style="background:#6d1a36"></span>Bordeaux</td><td>Treno a lunga percorrenza: Frecciarossa, Intercity, EuroCity, Railjet, notte</td></tr>
+<tr><td><span class="dot" style="background:#6f42c1"></span>Viola</td><td>Funivie e funicolari: Trento-Sardagna, Renon, Mendola e altre</td></tr>
+</table>
+<h2>Nomi dei luoghi</h2>
+<p>La ricerca trova le fermate con il nome italiano e, in Alto Adige, con quello ufficiale tedesco. Funzionano anche i nomi delle località principali in altre lingue, per esempio Trient, Meran, Venedig o München. Con il tedesco come lingua, in Alto Adige l'app mostra i nomi tedeschi.</p>
+<h2>Senza connessione</h2>
+<p>Si possono ancora consultare orari e fermate, e la mappa delle zone già viste. I mezzi diventano tutti "solo orario" e in alto compare un avviso con la data degli orari.</p>
+<h2>Da dove vengono i dati</h2>
+<p>Orari e ritardi arrivano da <a href="https://busone.app">BusOne</a>, che elabora i dati di Trentino Trasporti e Trenitalia. Per l'Alto Adige orari, ritardi e posizioni sono i dati aperti di STA – Strutture Trasporto Alto Adige, pubblicati sull'<a href="https://opendatahub.com">Open Data Hub</a>. La mappa usa OpenStreetMap tramite OpenFreeMap e il modello del terreno Mapzen.</p>
+<p>TNAA Transit è un progetto indipendente: non è un servizio di Trentino Trasporti, di Trenitalia, di BusOne, di STA o di altoadigemobilità, che non lo sostengono né lo controllano. I nomi degli operatori servono solo a indicare la fonte dei dati e appartengono ai rispettivi titolari. Per informazioni ufficiali consulta i canali degli operatori.</p>
+<h2>Fonti e licenze</h2>
+<ul>
+<li><strong>Orari e ritardi:</strong> <a href="https://busone.app">BusOne</a> e fonte originale, cioè Trentino Trasporti S.p.A. e Trenitalia.</li>
+<li><strong>Alto Adige:</strong> orari, ritardi e posizioni di altoadigemobilità, pubblicati da STA – Strutture Trasporto Alto Adige S.p.A. sull'<a href="https://opendatahub.com">Open Data Hub</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.it">CC0 1.0</a>. I treni già presenti nei dati Trenitalia si mostrano una volta sola.</li>
+<li><strong>Orari Trentino Trasporti:</strong> <a href="https://www.trentinotrasporti.it/it/opendata-it">open data di Trentino Trasporti S.p.A.</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>. I dati sono stati filtrati e convertiti in un formato compatto.</li>
+<li><strong>Mappa:</strong> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, OpenMapTiles, <a href="https://openfreemap.org">OpenFreeMap</a>. Terreno: Mapzen, AWS Terrain Tiles.</li>
+</ul>
+<h2 id="licenza">Autore e licenza</h2>
+<p>© 2026 Alessandro Roat. <strong>Tutti i diritti riservati.</strong></p>
+<p>Puoi usare questa app per uso personale, anche installandola sul tuo dispositivo. Senza il permesso scritto dell'autore è vietato copiarla, modificarla, ripubblicarla o distribuirla, analizzarne il codice per ricostruirne il sorgente (reverse engineering), anche con strumenti automatici o di intelligenza artificiale, e usarla per addestrare sistemi di intelligenza artificiale. Il fatto che il codice sia visibile nel browser non concede alcun diritto.</p>
+<p>Dati, mappe e librerie di terzi restano soggetti alle proprie licenze, indicate sopra. La libreria MapLibre GL JS è distribuita con licenza BSD 3-Clause.</p>
+</div>
+<div lang="de" hidden>
+<a href="./">← Zurück zur Karte</a>
+<h1>So funktioniert es</h1>
+<p class="lead"><strong>Im Trentino sind die Fahrzeuge auf der Karte eine Schätzung, keine GPS-Position.</strong> Sie zeigen, wo ein Bus oder Zug laut Fahrplan und letzter bekannter Verspätung sein sollte.</p>
+<p>Trentino Trasporti und Trenitalia veröffentlichen keine Fahrzeugkoordinaten, daher kann die App nicht wissen, wo ein Fahrzeug wirklich ist. Sie kann es aber gut annähern.</p>
+<p>In Südtirol senden dagegen viele Fahrzeuge ihre Position, die als offene Daten veröffentlicht wird. Ist sie vorhanden und jünger als 3 Minuten, verwendet die App sie direkt und schreibt in der Fahrtansicht „Vom Fahrzeug gesendete Position“. Sonst wird auch dort geschätzt.</p>
+<h2>Wie die Position berechnet wird</h2>
+<p>Die App kombiniert drei Daten: den Fahrplan der Fahrt, den Linienweg auf der Karte und die aktuelle Verspätung.</p>
+<p class="note">Ein Bus fährt um 8:10 in A ab, kommt um 8:20 in B an und hat 4 Minuten Verspätung. Um 8:19 verhält er sich wie ein pünktlicher Bus um 8:15 und wird daher auf halbem Weg zwischen A und B gezeichnet.</p>
+<p>Die Position wird jede Sekunde neu berechnet; Verspätungen werden im Trentino alle 5 Minuten und in Südtirol jede Minute aktualisiert, oder wenn du auf Aktualisieren tippst. Eine Verspätung, die älter als 15 Minuten ist, wird nicht mehr verwendet und das Fahrzeug zeigt wieder „nur Fahrplan“.</p>
+<h2>Ohne Netz</h2>
+<p>Fahrpläne, Suche und Reiseplaner funktionieren auch ohne Empfang, mit den auf dem Gerät gespeicherten Fahrplänen. Der Planer verwendet immer den Sollfahrplan. Die App warnt, wenn die verfügbaren Fahrpläne bald enden.</p>
+<h2>Wie verlässlich ist das</h2>
+<table><tr><th></th><th>Trenitalia-Züge</th><th>Busse und Trento-Malé</th><th>Südtirol</th></tr><tr><td>Verspätung</td><td>Von Trenitalia gemeldet</td><td>Aus erfassten Durchfahrten berechnet; für die folgenden Halte eine Prognose</td><td>Aus den Echtzeitdaten von altoadigemobilità, wenn vorhanden</td></tr><tr><td>Position</td><td>Geschätzt</td><td>Geschätzt</td><td>Vom Fahrzeug gesendet, wenn aktuell; sonst geschätzt</td></tr></table>
+<p>Die Schätzung kann vor allem danebenliegen:</p>
+<ul><li><strong>zwischen weit entfernten Halten</strong>, weil die App eine konstante Geschwindigkeit annimmt und keine Staus, Ampeln oder unerwarteten Halte sieht;</li><li><strong>bei den Busprognosen</strong>, für die die Quelle selbst eine Unsicherheit von 10 Minuten angibt;</li><li><strong>bei Fahrzeugen mit „nur Fahrplan“</strong>, für die keine Daten kommen: Sie werden dort gezeigt, wo sie sein sollten, und können woanders sein.</li></ul>
+<p>Um keine Fahrt zu verpassen, sei ein paar Minuten früher an der Haltestelle.</p>
+<h2>Was die Farben der Verspätung bedeuten</h2>
+<table><tr><td><span class="dot" style="background:var(--ok)"></span>Grün</td><td>Pünktlich, weniger als 2 Minuten Verspätung</td></tr><tr><td><span class="dot" style="background:var(--warn)"></span>Gelb</td><td>2 bis 5 Minuten Verspätung</td></tr><tr><td><span class="dot" style="background:var(--late)"></span>Rot</td><td>Über 5 Minuten Verspätung</td></tr><tr><td><span class="dot" style="background:var(--early)"></span>Blau</td><td>Mehr als 1 Minute zu früh</td></tr><tr><td><span class="dot" style="background:#fff;border:2px solid var(--none)"></span>Leer</td><td>Nur Fahrplan: keine Echtzeitdaten für diese Fahrt</td></tr></table>
+<h2>Welches Fahrzeug</h2>
+<p>Jede Fahrzeugart hat ein eigenes Symbol und eine eigene Farbe: am Rand des Kreises auf der Karte und in den Linienkennzeichen. Tippst du auf ein Fahrzeug, zeigt die Ansicht Art, Linie oder Zugnummer und Betreiber.</p>
+<table><tr><td><span class="dot" style="background:#1e8449"></span>Grün</td><td>Stadtbus (Trient, Rovereto, Alto Garda, Pergine, Bozen, Meran, Brixen, Bruneck)</td></tr><tr><td><span class="dot" style="background:#1a5fb4"></span>Blau</td><td>Überlandbus</td></tr><tr><td><span class="dot" style="background:#5e6a64"></span>Grau</td><td>Schienenersatzbus</td></tr><tr><td><span class="dot" style="background:#d9620b"></span>Orange</td><td>Lokalbahn: Trento-Malé-Mezzana, Valsugana und Rittner Bahn</td></tr><tr><td><span class="dot" style="background:#b3261e"></span>Rot</td><td>Regionalzug und Regionalexpress</td></tr><tr><td><span class="dot" style="background:#6d1a36"></span>Bordeaux</td><td>Fernzug: Frecciarossa, Intercity, EuroCity, Railjet, Nachtzüge</td></tr><tr><td><span class="dot" style="background:#6f42c1"></span>Violett</td><td>Seil- und Standseilbahnen: Trient-Sardagna, Ritten, Mendel und andere</td></tr></table>
+<h2>Ortsnamen</h2>
+<p>Die Suche findet Haltestellen mit ihrem italienischen und, in Südtirol, mit ihrem amtlichen deutschen Namen. Auch die Namen der größeren Orte in anderen Sprachen funktionieren, zum Beispiel Trient, Meran, Venedig oder München. Bei Deutsch als Sprache zeigt die App in Südtirol die deutschen Namen.</p>
+<h2>Woher die Daten kommen</h2>
+<p>Fahrpläne und Verspätungen kommen von <a href="https://busone.app">BusOne</a>, das die Daten von Trentino Trasporti und Trenitalia verarbeitet. Für Südtirol sind Fahrpläne, Verspätungen und Positionen die offenen Daten von STA – Strutture Trasporto Alto Adige, veröffentlicht im <a href="https://opendatahub.com">Open Data Hub</a>. Die Karte verwendet OpenStreetMap über OpenFreeMap und das Geländemodell von Mapzen.</p>
+<p>TNAA Transit ist ein unabhängiges Projekt: kein Dienst von Trentino Trasporti, Trenitalia, BusOne, STA oder altoadigemobilità, die es weder unterstützen noch kontrollieren. Die Namen der Betreiber geben nur die Datenquelle an und gehören ihren Inhabern. Offizielle Informationen gibt es bei den Verkehrsunternehmen.</p>
+<h2 id="licenza-de">Autor und Lizenz</h2>
+<p>© 2026 Alessandro Roat. <strong>Alle Rechte vorbehalten.</strong></p>
+<p>Du darfst diese App für den persönlichen Gebrauch nutzen und auf deinem Gerät installieren. Ohne schriftliche Erlaubnis des Autors ist es verboten, sie zu kopieren, zu verändern, neu zu veröffentlichen oder zu verbreiten, ihren Code zur Rekonstruktion des Quelltexts zu analysieren (Reverse Engineering), auch mit automatischen Werkzeugen oder künstlicher Intelligenz, und sie zum Training von KI-Systemen zu verwenden. Dass der Code im Browser sichtbar ist, gewährt keinerlei Rechte.</p>
+<p>Daten, Karten und Bibliotheken Dritter unterliegen ihren eigenen Lizenzen: Trentino Trasporti CC BY 4.0, STA CC0 1.0, © OpenStreetMap, MapLibre GL JS BSD 3-Clause.</p>
+<p class="note">Übersetzung zur Information: Maßgeblich ist der italienische Text.</p>
+</div>
+<div lang="en" hidden>
+<a href="./">← Back to the map</a>
+<h1>How it works</h1>
+<p class="lead"><strong>In Trentino the vehicles on the map are an estimate, not a GPS position.</strong> They show where a bus or train should be according to the timetable and the latest known delay.</p>
+<p>Trentino Trasporti and Trenitalia do not publish vehicle coordinates, so the app cannot know where a vehicle really is. It can, however, approximate it well.</p>
+<p>In South Tyrol, on the other hand, many vehicles transmit their position, published as open data. When it is available and less than 3 minutes old, the app uses it as is and the trip card says “Position transmitted by the vehicle”. Otherwise the position is estimated there too.</p>
+<h2>How the position is calculated</h2>
+<p>The app combines three things: the trip timetable, the route on the map and the current delay.</p>
+<p class="note">A bus leaves A at 8:10, reaches B at 8:20 and is 4 minutes late. At 8:19 it behaves like an on-time bus at 8:15, so it is drawn halfway between A and B.</p>
+<p>The position is recalculated every second; delays are updated every 5 minutes in Trentino and every minute in South Tyrol, or when you tap Refresh. A delay older than 15 minutes is no longer used and the vehicle goes back to “timetable only”.</p>
+<h2>Offline</h2>
+<p>Timetables, search and the journey planner also work without signal, using the timetables saved on the device. The planner always uses the scheduled timetable. The app warns you when the available timetables are about to end.</p>
+<h2>How reliable it is</h2>
+<table><tr><th></th><th>Trenitalia trains</th><th>Buses and Trento-Malé</th><th>South Tyrol</th></tr><tr><td>Delay</td><td>Reported by Trenitalia</td><td>Calculated from recorded passages; a forecast for the following stops</td><td>From altoadigemobilità live data, when available</td></tr><tr><td>Position</td><td>Estimated</td><td>Estimated</td><td>Transmitted by the vehicle if recent; otherwise estimated</td></tr></table>
+<p>The estimate can be wrong mainly:</p>
+<ul><li><strong>between distant stops</strong>, because the app assumes a constant speed and cannot see traffic, lights or unexpected stops;</li><li><strong>on bus forecasts</strong>, for which the source itself states an uncertainty of 10 minutes;</li><li><strong>on “timetable only” vehicles</strong>, for which no data arrives: they are shown where they should be and might be elsewhere.</li></ul>
+<p>To avoid missing a trip, be at the stop a few minutes early.</p>
+<h2>What the delay colours mean</h2>
+<table><tr><td><span class="dot" style="background:var(--ok)"></span>Green</td><td>On time, less than 2 minutes late</td></tr><tr><td><span class="dot" style="background:var(--warn)"></span>Yellow</td><td>2 to 5 minutes late</td></tr><tr><td><span class="dot" style="background:var(--late)"></span>Red</td><td>More than 5 minutes late</td></tr><tr><td><span class="dot" style="background:var(--early)"></span>Blue</td><td>More than 1 minute early</td></tr><tr><td><span class="dot" style="background:#fff;border:2px solid var(--none)"></span>Empty</td><td>Timetable only: no live data for this trip</td></tr></table>
+<h2>Which vehicle</h2>
+<p>Each type of vehicle has its own icon and colour: on the ring of the circle on the map and in the line badges. Tapping a vehicle, the card shows the type, the line or train number and the operator.</p>
+<table><tr><td><span class="dot" style="background:#1e8449"></span>Green</td><td>City bus (Trento, Rovereto, Alto Garda, Pergine, Bolzano, Merano, Bressanone, Brunico)</td></tr><tr><td><span class="dot" style="background:#1a5fb4"></span>Blue</td><td>Regional bus</td></tr><tr><td><span class="dot" style="background:#5e6a64"></span>Grey</td><td>Rail replacement bus</td></tr><tr><td><span class="dot" style="background:#d9620b"></span>Orange</td><td>Local train: Trento-Malé-Mezzana, Valsugana and Renon railway</td></tr><tr><td><span class="dot" style="background:#b3261e"></span>Red</td><td>Regional and fast regional train</td></tr><tr><td><span class="dot" style="background:#6d1a36"></span>Burgundy</td><td>Long-distance train: Frecciarossa, Intercity, EuroCity, Railjet, night trains</td></tr><tr><td><span class="dot" style="background:#6f42c1"></span>Purple</td><td>Cable cars and funiculars: Trento-Sardagna, Renon, Mendola and others</td></tr></table>
+<h2>Place names</h2>
+<p>Search finds stops by their Italian name and, in South Tyrol, by their official German name. Names of the main places in other languages work too, for example Trient, Meran, Venice or Munich. With German as the language, the app shows German names in South Tyrol.</p>
+<h2>Where the data comes from</h2>
+<p>Timetables and delays come from <a href="https://busone.app">BusOne</a>, which processes data from Trentino Trasporti and Trenitalia. For South Tyrol, timetables, delays and positions are the open data of STA – Strutture Trasporto Alto Adige, published on the <a href="https://opendatahub.com">Open Data Hub</a>. The map uses OpenStreetMap via OpenFreeMap and the Mapzen terrain model.</p>
+<p>TNAA Transit is an independent project: it is not a service of Trentino Trasporti, Trenitalia, BusOne, STA or altoadigemobilità, which neither support nor control it. Operator names only indicate the source of the data and belong to their owners. For official information check the operators’ channels.</p>
+<h2 id="licenza-en">Author and licence</h2>
+<p>© 2026 Alessandro Roat. <strong>All rights reserved.</strong></p>
+<p>You may use this app for personal use, including installing it on your device. Without the author’s written permission it is forbidden to copy, modify, republish or distribute it, to analyse its code to reconstruct the source (reverse engineering), including with automated or artificial intelligence tools, and to use it to train artificial intelligence systems. The fact that the code is visible in the browser grants no rights.</p>
+<p>Third-party data, maps and libraries remain subject to their own licences: Trentino Trasporti CC BY 4.0, STA CC0 1.0, © OpenStreetMap, MapLibre GL JS BSD 3-Clause.</p>
+<p class="note">Translation for convenience: the Italian text prevails.</p>
+</div>
+<div lang="nl" hidden>
+<a href="./">← Terug naar de kaart</a>
+<h1>Hoe het werkt</h1>
+<p class="lead"><strong>In Trentino zijn de voertuigen op de kaart een schatting, geen GPS-positie.</strong> Ze tonen waar een bus of trein zou moeten zijn volgens de dienstregeling en de laatst bekende vertraging.</p>
+<p>Trentino Trasporti en Trenitalia publiceren geen coördinaten van voertuigen, dus de app kan niet weten waar een voertuig echt is. Hij kan het wel goed benaderen.</p>
+<p>In Zuid-Tirol geven veel voertuigen daarentegen hun positie door, die als open data wordt gepubliceerd. Als die er is en minder dan 3 minuten oud is, gebruikt de app hem zoals hij is en staat er in de ritkaart “Door het voertuig doorgegeven positie”. Anders wordt ook daar geschat.</p>
+<h2>Hoe de positie wordt berekend</h2>
+<p>De app combineert drie gegevens: de dienstregeling van de rit, de route op de kaart en de huidige vertraging.</p>
+<p class="note">Een bus vertrekt om 8:10 uit A, komt om 8:20 aan in B en heeft 4 minuten vertraging. Om 8:19 gedraagt hij zich als een bus op tijd om 8:15, dus wordt hij halverwege A en B getekend.</p>
+<p>De positie wordt elke seconde herberekend; vertragingen worden in Trentino elke 5 minuten en in Zuid-Tirol elke minuut bijgewerkt, of als je op Vernieuwen tikt. Een vertraging ouder dan 15 minuten wordt niet meer gebruikt en het voertuig toont weer “alleen dienstregeling”.</p>
+<h2>Zonder netwerk</h2>
+<p>Dienstregelingen, zoeken en reisplanner werken ook zonder bereik, met de op het apparaat opgeslagen dienstregelingen. De planner gebruikt altijd de geplande dienstregeling. De app waarschuwt als de beschikbare dienstregelingen bijna aflopen.</p>
+<h2>Hoe betrouwbaar het is</h2>
+<table><tr><th></th><th>Treinen van Trenitalia</th><th>Bussen en Trento-Malé</th><th>Zuid-Tirol</th></tr><tr><td>Vertraging</td><td>Gemeld door Trenitalia</td><td>Berekend uit geregistreerde passages; voor de volgende haltes een voorspelling</td><td>Uit de live-gegevens van altoadigemobilità, als die er zijn</td></tr><tr><td>Positie</td><td>Geschat</td><td>Geschat</td><td>Doorgegeven door het voertuig als recent; anders geschat</td></tr></table>
+<p>De schatting kan vooral fout zitten:</p>
+<ul><li><strong>tussen haltes ver uit elkaar</strong>, omdat de app een constante snelheid aanneemt en geen files, verkeerslichten of onverwachte stops ziet;</li><li><strong>bij de busvoorspellingen</strong>, waarvoor de bron zelf een onzekerheid van 10 minuten opgeeft;</li><li><strong>bij voertuigen met “alleen dienstregeling”</strong>, waarvoor geen gegevens binnenkomen: ze worden getoond waar ze zouden moeten zijn en kunnen ergens anders zijn.</li></ul>
+<p>Wees een paar minuten eerder bij de halte om geen rit te missen.</p>
+<h2>Wat de kleuren van de vertraging betekenen</h2>
+<table><tr><td><span class="dot" style="background:var(--ok)"></span>Groen</td><td>Op tijd, minder dan 2 minuten vertraging</td></tr><tr><td><span class="dot" style="background:var(--warn)"></span>Geel</td><td>2 tot 5 minuten vertraging</td></tr><tr><td><span class="dot" style="background:var(--late)"></span>Rood</td><td>Meer dan 5 minuten vertraging</td></tr><tr><td><span class="dot" style="background:var(--early)"></span>Blauw</td><td>Meer dan 1 minuut te vroeg</td></tr><tr><td><span class="dot" style="background:#fff;border:2px solid var(--none)"></span>Leeg</td><td>Alleen dienstregeling: geen live-gegevens voor deze rit</td></tr></table>
+<h2>Welk voertuig</h2>
+<p>Elk soort voertuig heeft een eigen icoon en kleur: op de rand van de cirkel op de kaart en in de lijnlabels. Als je op een voertuig tikt, toont de kaart het soort, de lijn of het treinnummer en de vervoerder.</p>
+<table><tr><td><span class="dot" style="background:#1e8449"></span>Groen</td><td>Stadsbus (Trento, Rovereto, Alto Garda, Pergine, Bolzano, Merano, Bressanone, Brunico)</td></tr><tr><td><span class="dot" style="background:#1a5fb4"></span>Blauw</td><td>Streekbus</td></tr><tr><td><span class="dot" style="background:#5e6a64"></span>Grijs</td><td>Vervangende bus voor treinen</td></tr><tr><td><span class="dot" style="background:#d9620b"></span>Oranje</td><td>Lokale trein: Trento-Malé-Mezzana, Valsugana en Rittner Bahn</td></tr><tr><td><span class="dot" style="background:#b3261e"></span>Rood</td><td>Regionale en snelle regionale trein</td></tr><tr><td><span class="dot" style="background:#6d1a36"></span>Bordeaux</td><td>Langeafstandstrein: Frecciarossa, Intercity, EuroCity, Railjet, nachttreinen</td></tr><tr><td><span class="dot" style="background:#6f42c1"></span>Paars</td><td>Kabelbanen en kabelspoorwegen: Trento-Sardagna, Renon, Mendola en andere</td></tr></table>
+<h2>Plaatsnamen</h2>
+<p>Zoeken vindt haltes op hun Italiaanse naam en, in Zuid-Tirol, op hun officiële Duitse naam. Namen van de grotere plaatsen in andere talen werken ook, bijvoorbeeld Trient, Meran, Venetië of München.</p>
+<h2>Waar de gegevens vandaan komen</h2>
+<p>Dienstregelingen en vertragingen komen van <a href="https://busone.app">BusOne</a>, dat de gegevens van Trentino Trasporti en Trenitalia verwerkt. Voor Zuid-Tirol zijn dienstregelingen, vertragingen en posities de open data van STA – Strutture Trasporto Alto Adige, gepubliceerd op de <a href="https://opendatahub.com">Open Data Hub</a>. De kaart gebruikt OpenStreetMap via OpenFreeMap en het terreinmodel van Mapzen.</p>
+<p>TNAA Transit is een onafhankelijk project: het is geen dienst van Trentino Trasporti, Trenitalia, BusOne, STA of altoadigemobilità, die het niet steunen of controleren. De namen van de vervoerders geven alleen de bron van de gegevens aan en zijn van hun eigenaars. Raadpleeg voor officiële informatie de kanalen van de vervoerders.</p>
+<h2 id="licenza-nl">Auteur en licentie</h2>
+<p>© 2026 Alessandro Roat. <strong>Alle rechten voorbehouden.</strong></p>
+<p>Je mag deze app voor persoonlijk gebruik gebruiken, ook door hem op je apparaat te installeren. Zonder schriftelijke toestemming van de auteur is het verboden hem te kopiëren, te wijzigen, opnieuw te publiceren of te verspreiden, de code te analyseren om de broncode te reconstrueren (reverse engineering), ook met geautomatiseerde of AI-hulpmiddelen, en hem te gebruiken om AI-systemen te trainen. Dat de code zichtbaar is in de browser geeft geen enkel recht.</p>
+<p>Gegevens, kaarten en bibliotheken van derden blijven onder hun eigen licenties vallen: Trentino Trasporti CC BY 4.0, STA CC0 1.0, © OpenStreetMap, MapLibre GL JS BSD 3-Clause.</p>
+<p class="note">Vertaling ter informatie: de Italiaanse tekst is bindend.</p>
+</div>
+<div lang="fr" hidden>
+<a href="./">← Retour à la carte</a>
+<h1>Comment ça marche</h1>
+<p class="lead"><strong>Dans le Trentin, les véhicules sur la carte sont une estimation, pas une position GPS.</strong> Ils montrent où un bus ou un train devrait se trouver selon l’horaire et le dernier retard connu.</p>
+<p>Trentino Trasporti et Trenitalia ne publient pas les coordonnées des véhicules : l’application ne peut donc pas savoir où se trouve réellement un véhicule. Elle peut toutefois l’estimer assez bien.</p>
+<p>Au Haut-Adige, en revanche, de nombreux véhicules transmettent leur position, publiée en données ouvertes. Quand elle existe et date de moins de 3 minutes, l’application l’utilise telle quelle et la fiche de la course indique « Position transmise par le véhicule ». Sinon, là aussi, la position est estimée.</p>
+<h2>Comment la position est calculée</h2>
+<p>L’application combine trois éléments : l’horaire de la course, le parcours sur la carte et le retard actuel.</p>
+<p class="note">Un bus part de A à 8 h 10, arrive à B à 8 h 20 et a 4 minutes de retard. À 8 h 19, il se comporte comme un bus à l’heure à 8 h 15 : il est donc dessiné à mi-chemin entre A et B.</p>
+<p>La position est recalculée chaque seconde ; les retards sont mis à jour toutes les 5 minutes dans le Trentin et chaque minute au Haut-Adige, ou quand vous touchez Actualiser. Un retard de plus de 15 minutes n’est plus utilisé et le véhicule repasse en « horaire seul ».</p>
+<h2>Hors ligne</h2>
+<p>Les horaires, la recherche et le calculateur d’itinéraire fonctionnent aussi sans réseau, avec les horaires enregistrés sur l’appareil. Le calculateur utilise toujours les horaires prévus. L’application prévient quand les horaires disponibles arrivent à leur fin.</p>
+<h2>Quelle fiabilité</h2>
+<table><tr><th></th><th>Trains Trenitalia</th><th>Bus et Trento-Malé</th><th>Haut-Adige</th></tr><tr><td>Retard</td><td>Communiqué par Trenitalia</td><td>Calculé à partir des passages relevés ; prévision pour les arrêts suivants</td><td>Données en direct d’altoadigemobilità, quand elles existent</td></tr><tr><td>Position</td><td>Estimée</td><td>Estimée</td><td>Transmise par le véhicule si récente ; sinon estimée</td></tr></table>
+<p>L’estimation peut se tromper surtout :</p>
+<ul><li><strong>entre deux arrêts éloignés</strong>, car l’application suppose une vitesse constante et ne voit ni bouchons, ni feux, ni arrêts imprévus ;</li><li><strong>sur les prévisions des bus</strong>, pour lesquelles la source elle-même indique une incertitude de 10 minutes ;</li><li><strong>sur les véhicules « horaire seul »</strong>, pour lesquels aucune donnée n’arrive : ils sont affichés là où ils devraient être et peuvent se trouver ailleurs.</li></ul>
+<p>Pour ne pas rater une course, arrivez à l’arrêt quelques minutes en avance.</p>
+<h2>Signification des couleurs du retard</h2>
+<table><tr><td><span class="dot" style="background:var(--ok)"></span>Vert</td><td>À l’heure, moins de 2 minutes de retard</td></tr><tr><td><span class="dot" style="background:var(--warn)"></span>Jaune</td><td>2 à 5 minutes de retard</td></tr><tr><td><span class="dot" style="background:var(--late)"></span>Rouge</td><td>Plus de 5 minutes de retard</td></tr><tr><td><span class="dot" style="background:var(--early)"></span>Bleu</td><td>Plus d’une minute d’avance</td></tr><tr><td><span class="dot" style="background:#fff;border:2px solid var(--none)"></span>Vide</td><td>Horaire seul : pas de données en direct pour cette course</td></tr></table>
+<h2>Quel véhicule</h2>
+<p>Chaque type de véhicule a son icône et sa couleur : sur le contour du cercle sur la carte et dans les pastilles de ligne. En touchant un véhicule, la fiche indique le type, la ligne ou le numéro du train et l’exploitant.</p>
+<table><tr><td><span class="dot" style="background:#1e8449"></span>Vert</td><td>Bus urbain (Trente, Rovereto, Alto Garda, Pergine, Bolzano, Merano, Bressanone, Brunico)</td></tr><tr><td><span class="dot" style="background:#1a5fb4"></span>Bleu</td><td>Car interurbain</td></tr><tr><td><span class="dot" style="background:#5e6a64"></span>Gris</td><td>Bus de substitution des trains</td></tr><tr><td><span class="dot" style="background:#d9620b"></span>Orange</td><td>Train local : Trento-Malé-Mezzana, Valsugana et chemin de fer du Renon</td></tr><tr><td><span class="dot" style="background:#b3261e"></span>Rouge</td><td>Train régional et régional rapide</td></tr><tr><td><span class="dot" style="background:#6d1a36"></span>Bordeaux</td><td>Train grandes lignes : Frecciarossa, Intercity, EuroCity, Railjet, trains de nuit</td></tr><tr><td><span class="dot" style="background:#6f42c1"></span>Violet</td><td>Téléphériques et funiculaires : Trente-Sardagna, Renon, Mendola et autres</td></tr></table>
+<h2>Noms de lieux</h2>
+<p>La recherche trouve les arrêts par leur nom italien et, au Haut-Adige, par leur nom officiel allemand. Les noms des principales localités dans d’autres langues fonctionnent aussi, par exemple Trente, Meran, Venise ou Munich.</p>
+<h2>D’où viennent les données</h2>
+<p>Les horaires et les retards viennent de <a href="https://busone.app">BusOne</a>, qui traite les données de Trentino Trasporti et de Trenitalia. Pour le Haut-Adige, horaires, retards et positions sont les données ouvertes de STA – Strutture Trasporto Alto Adige, publiées sur l’<a href="https://opendatahub.com">Open Data Hub</a>. La carte utilise OpenStreetMap via OpenFreeMap et le modèle de relief Mapzen.</p>
+<p>TNAA Transit est un projet indépendant : ce n’est pas un service de Trentino Trasporti, Trenitalia, BusOne, STA ou altoadigemobilità, qui ne le soutiennent ni ne le contrôlent. Les noms des exploitants indiquent seulement la source des données et appartiennent à leurs titulaires. Pour des informations officielles, consultez les canaux des exploitants.</p>
+<h2 id="licenza-fr">Auteur et licence</h2>
+<p>© 2026 Alessandro Roat. <strong>Tous droits réservés.</strong></p>
+<p>Vous pouvez utiliser cette application pour un usage personnel, y compris en l’installant sur votre appareil. Sans l’autorisation écrite de l’auteur, il est interdit de la copier, la modifier, la republier ou la distribuer, d’analyser son code pour en reconstituer la source (rétro-ingénierie), y compris avec des outils automatiques ou d’intelligence artificielle, et de l’utiliser pour entraîner des systèmes d’intelligence artificielle. Le fait que le code soit visible dans le navigateur ne confère aucun droit.</p>
+<p>Les données, cartes et bibliothèques de tiers restent soumises à leurs propres licences : Trentino Trasporti CC BY 4.0, STA CC0 1.0, © OpenStreetMap, MapLibre GL JS BSD 3-Clause.</p>
+<p class="note">Traduction à titre informatif : le texte italien fait foi.</p>
+</div>
+<div lang="es" hidden>
+<a href="./">← Volver al mapa</a>
+<h1>Cómo funciona</h1>
+<p class="lead"><strong>En Trentino los vehículos del mapa son una estimación, no una posición GPS.</strong> Muestran dónde debería estar un autobús o un tren según el horario y el último retraso conocido.</p>
+<p>Trentino Trasporti y Trenitalia no publican las coordenadas de los vehículos, así que la app no puede saber dónde está realmente un vehículo. Pero puede calcularlo con buena aproximación.</p>
+<p>En el Alto Adigio, en cambio, muchos vehículos transmiten su posición, publicada como datos abiertos. Cuando existe y tiene menos de 3 minutos, la app la usa tal cual y en la ficha del viaje pone «Posición transmitida por el vehículo». Si no, también allí la posición es estimada.</p>
+<h2>Cómo se calcula la posición</h2>
+<p>La app combina tres datos: el horario del viaje, el recorrido en el mapa y el retraso actual.</p>
+<p class="note">Un autobús sale de A a las 8:10, llega a B a las 8:20 y lleva 4 minutos de retraso. A las 8:19 se comporta como un autobús puntual a las 8:15, así que se dibuja a medio camino entre A y B.</p>
+<p>La posición se recalcula cada segundo; los retrasos se actualizan cada 5 minutos en Trentino y cada minuto en el Alto Adigio, o cuando pulsas Actualizar. Un retraso de más de 15 minutos ya no se usa y el vehículo vuelve a «solo horario».</p>
+<h2>Sin conexión</h2>
+<p>Horarios, búsqueda y planificador funcionan también sin cobertura, con los horarios guardados en el dispositivo. El planificador usa siempre los horarios programados. La app avisa cuando los horarios disponibles están a punto de terminar.</p>
+<h2>Cuánto fiarse</h2>
+<table><tr><th></th><th>Trenes de Trenitalia</th><th>Autobuses y Trento-Malé</th><th>Alto Adigio</th></tr><tr><td>Retraso</td><td>Comunicado por Trenitalia</td><td>Calculado a partir de los pasos registrados; para las paradas siguientes es una previsión</td><td>De los datos en directo de altoadigemobilità, cuando los hay</td></tr><tr><td>Posición</td><td>Estimada</td><td>Estimada</td><td>Transmitida por el vehículo si es reciente; si no, estimada</td></tr></table>
+<p>La estimación puede fallar sobre todo:</p>
+<ul><li><strong>entre paradas lejanas</strong>, porque la app supone una velocidad constante y no ve atascos, semáforos ni paradas imprevistas;</li><li><strong>en las previsiones de los autobuses</strong>, para las que la propia fuente declara una incertidumbre de 10 minutos;</li><li><strong>en los vehículos «solo horario»</strong>, de los que no llegan datos: se muestran donde deberían estar y podrían estar en otro sitio.</li></ul>
+<p>Para no perder un viaje, llega a la parada unos minutos antes.</p>
+<h2>Qué significan los colores del retraso</h2>
+<table><tr><td><span class="dot" style="background:var(--ok)"></span>Verde</td><td>Puntual, menos de 2 minutos de retraso</td></tr><tr><td><span class="dot" style="background:var(--warn)"></span>Amarillo</td><td>De 2 a 5 minutos de retraso</td></tr><tr><td><span class="dot" style="background:var(--late)"></span>Rojo</td><td>Más de 5 minutos de retraso</td></tr><tr><td><span class="dot" style="background:var(--early)"></span>Azul</td><td>Más de 1 minuto de adelanto</td></tr><tr><td><span class="dot" style="background:#fff;border:2px solid var(--none)"></span>Vacío</td><td>Solo horario: sin datos en directo para este viaje</td></tr></table>
+<h2>Qué vehículo es</h2>
+<p>Cada tipo de vehículo tiene su icono y su color: en el borde del círculo del mapa y en los distintivos de línea. Al tocar un vehículo, la ficha indica el tipo, la línea o el número del tren y el operador.</p>
+<table><tr><td><span class="dot" style="background:#1e8449"></span>Verde</td><td>Autobús urbano (Trento, Rovereto, Alto Garda, Pergine, Bolzano, Merano, Bressanone, Brunico)</td></tr><tr><td><span class="dot" style="background:#1a5fb4"></span>Azul</td><td>Autobús interurbano</td></tr><tr><td><span class="dot" style="background:#5e6a64"></span>Gris</td><td>Autobús sustitutivo de trenes</td></tr><tr><td><span class="dot" style="background:#d9620b"></span>Naranja</td><td>Tren local: Trento-Malé-Mezzana, Valsugana y ferrocarril del Renon</td></tr><tr><td><span class="dot" style="background:#b3261e"></span>Rojo</td><td>Tren regional y regional rápido</td></tr><tr><td><span class="dot" style="background:#6d1a36"></span>Burdeos</td><td>Tren de larga distancia: Frecciarossa, Intercity, EuroCity, Railjet, nocturnos</td></tr><tr><td><span class="dot" style="background:#6f42c1"></span>Violeta</td><td>Teleféricos y funiculares: Trento-Sardagna, Renon, Mendola y otros</td></tr></table>
+<h2>Nombres de lugares</h2>
+<p>La búsqueda encuentra las paradas por su nombre italiano y, en el Alto Adigio, por su nombre oficial alemán. También funcionan los nombres de los lugares principales en otros idiomas, por ejemplo Trient, Meran, Venecia o Múnich.</p>
+<h2>De dónde vienen los datos</h2>
+<p>Los horarios y retrasos vienen de <a href="https://busone.app">BusOne</a>, que procesa los datos de Trentino Trasporti y Trenitalia. Para el Alto Adigio, horarios, retrasos y posiciones son los datos abiertos de STA – Strutture Trasporto Alto Adige, publicados en el <a href="https://opendatahub.com">Open Data Hub</a>. El mapa usa OpenStreetMap a través de OpenFreeMap y el modelo de relieve de Mapzen.</p>
+<p>TNAA Transit es un proyecto independiente: no es un servicio de Trentino Trasporti, Trenitalia, BusOne, STA ni altoadigemobilità, que no lo apoyan ni lo controlan. Los nombres de los operadores solo indican la fuente de los datos y pertenecen a sus titulares. Para información oficial consulta los canales de los operadores.</p>
+<h2 id="licenza-es">Autor y licencia</h2>
+<p>© 2026 Alessandro Roat. <strong>Todos los derechos reservados.</strong></p>
+<p>Puedes usar esta app para uso personal, también instalándola en tu dispositivo. Sin el permiso escrito del autor está prohibido copiarla, modificarla, volver a publicarla o distribuirla, analizar su código para reconstruir el código fuente (ingeniería inversa), también con herramientas automáticas o de inteligencia artificial, y usarla para entrenar sistemas de inteligencia artificial. Que el código sea visible en el navegador no concede ningún derecho.</p>
+<p>Los datos, mapas y bibliotecas de terceros siguen sujetos a sus propias licencias: Trentino Trasporti CC BY 4.0, STA CC0 1.0, © OpenStreetMap, MapLibre GL JS BSD 3-Clause.</p>
+<p class="note">Traducción informativa: prevalece el texto italiano.</p>
+</div>
+</main>
+<script>
+(function () {
+var langs = ['it', 'de', 'en', 'nl', 'fr', 'es'], l = null;
+try { l = localStorage.getItem('tnaa-lang'); } catch (e) {}
+if (langs.indexOf(l) < 0) {
+var b = navigator.languages || [navigator.language];
+l = b.length ? 'en' : 'it';
+for (var i = 0; i < b.length; i++) { var c = String(b[i]).slice(0, 2).toLowerCase(); if (langs.indexOf(c) >= 0) { l = c; break; } }
+}
+if (l === 'it') return;
+document.documentElement.lang = l;
+document.title = { de: 'So funktioniert es', en: 'How it works', nl: 'Hoe het werkt', fr: 'Comment ça marche', es: 'Cómo funciona' }[l] + ' · TNAA Transit';
+document.querySelector('div[lang="it"]').hidden = true;
+var el = document.querySelector('div[lang="' + l + '"]');
+el.hidden = false;
+if (location.hash === '#licenza') document.getElementById('licenza-' + l).scrollIntoView();
+})();
+</script>
+</body>
+</html>

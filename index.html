@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- TNAA Transit · © 2026 Alessandro Roat. Tutti i diritti riservati. Vietati copia, modifica, ridistribuzione e reverse engineering senza permesso scritto dell'autore. Condizioni: https://alexroat.github.io/tnaa-transit/LICENSE.txt -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TNAA Transit · trasporti pubblici</title>
+<meta name="theme-color" content="#1f5f3f">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+<div id="topbar">
+<button id="btn-menu" class="round" aria-label="Apri il menu" aria-controls="drawer" data-i18n-attr="aria-label"></button>
+<input id="search" type="search" placeholder="Fermata, linea o numero di treno" autocomplete="off" enterkeyhint="search" aria-label="Cerca" data-i18n-attr="placeholder aria-label">
+<button id="btn-plan" class="round accent" aria-label="Pianifica un viaggio" title="Pianifica un viaggio" data-i18n-attr="aria-label title"></button>
+</div>
+<div id="banner" hidden></div>
+<section id="sheet" data-snap="peek" aria-label="Dettagli" data-i18n-attr="aria-label">
+<div id="grip" aria-hidden="true"><span></span></div>
+<div id="sheet-body"></div>
+</section>
+<div id="map-buttons">
+<button id="btn-locate" class="round" aria-label="Fermate vicino a me" title="Fermate vicino a me" data-i18n-attr="aria-label title"></button>
+<button id="btn-3d" class="round" title="Passa da 3D a 2D" data-i18n-attr="title">2D</button>
+</div>
+<div id="scrim" hidden></div>
+<nav id="drawer" aria-label="Menu" hidden>
+<div class="drawer-head">
+<div><h1 translate="no">TNAA Transit</h1><p data-i18n>Bus e treni del Trentino-Alto Adige</p></div>
+<button class="close" data-close-drawer aria-label="Chiudi il menu" data-i18n-attr="aria-label">×</button>
+</div>
+<div class="drawer-scroll">
+<div class="drawer-actions">
+<button class="primary" data-go="plan" data-i18n>Pianifica un viaggio</button>
+<button class="secondary" data-go="near" data-i18n>Fermate vicino a me</button>
+</div>
+<section>
+<h2 data-i18n>Mezzi sulla mappa</h2>
+<div id="filters"></div>
+<label class="check"><input type="checkbox" id="f-rt"> <span data-i18n>Solo mezzi con dati live</span></label>
+</section>
+<section>
+<h2 data-i18n>Stato e statistiche</h2>
+<div id="stats"></div>
+<button id="btn-refresh" class="secondary" data-i18n>Aggiorna ritardi e orari</button>
+</section>
+<section>
+<h2 data-i18n>Ritardi maggiori</h2>
+<div id="top-delays"></div>
+</section>
+<section>
+<h2 data-i18n>Legenda</h2>
+<div id="legend"></div>
+<p class="note" data-i18n-html="legend-note">In Trentino le posizioni sono <strong>stimate</strong> da orario e ritardo, non sono GPS. In Alto Adige, quando il mezzo la trasmette, si usa la sua posizione.</p>
+</section>
+<section>
+<h2 data-i18n>Lingua</h2>
+<select id="lang" class="lang-select" aria-label="Lingua / Language"></select>
+</section>
+<section class="info">
+<h2 data-i18n>Informazioni</h2>
+<a class="link-row" href="come-funziona.html" data-i18n>Come funziona la stima delle posizioni</a>
+<details>
+<summary data-i18n>Fonti dei dati e licenze</summary>
+<ul data-i18n-html="sources">
+<li><strong>Orari e ritardi:</strong> <a href="https://busone.app">BusOne</a> e fonte originale, cioè Trentino Trasporti S.p.A. e Trenitalia.</li>
+<li><strong>Orari Trentino Trasporti:</strong> open data di Trentino Trasporti S.p.A., <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>, filtrati e convertiti.</li>
+<li><strong>Alto Adige:</strong> orari, ritardi e posizioni dei mezzi di altoadigemobilità, pubblicati da STA – Strutture Trasporto Alto Adige S.p.A. sull'<a href="https://opendatahub.com">Open Data Hub</a>, licenza <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.it">CC0 1.0</a>, filtrati e convertiti. I treni già presenti nei dati Trenitalia si mostrano una volta sola.</li>
+<li><strong>Mappa:</strong> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, OpenMapTiles, <a href="https://openfreemap.org">OpenFreeMap</a>. Terreno: Mapzen, AWS Terrain Tiles.</li>
+<li><strong>Libreria mappa:</strong> <a href="https://maplibre.org">MapLibre GL JS</a>, licenza BSD 3-Clause.</li>
+</ul>
+<p id="data-info"></p>
+</details>
+<details>
+<summary data-i18n>Termini di utilizzo</summary>
+<div data-i18n-html="terms">
+<p>Puoi usare TNAA Transit per uso personale, anche installandola sul telefono. Senza il permesso scritto dell'autore è vietato copiarla, modificarla, ripubblicarla o distribuirla, analizzarne il codice per ricostruirne il sorgente (reverse engineering), anche con strumenti automatici o di intelligenza artificiale, e usarla per addestrare sistemi di intelligenza artificiale.</p>
+<p>Orari, ritardi e posizioni sono forniti senza garanzie e, salvo quelle trasmesse dai mezzi in Alto Adige, le posizioni sono stime: per informazioni ufficiali consulta i canali degli operatori. TNAA Transit è un progetto indipendente, non legato a Trentino Trasporti, Trenitalia, BusOne, STA o altoadigemobilità.</p>
+<p><a href="come-funziona.html#licenza">Condizioni complete</a></p>
+</div>
+</details>
+<p class="copy">© 2026 Alessandro Roat · <span data-i18n>Tutti i diritti riservati</span></p>
+</section>
+</div>
+</nav>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
